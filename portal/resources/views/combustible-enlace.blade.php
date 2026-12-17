@@ -1,0 +1,1 @@
+<a href="{{ $urlComb($c) }}" @if ($c['id'] === $comb['id']) aria-current="true" @endif><span><b>{{ $c['nombre'] }}</b><small>{{ $vista === 'precios' ? App\Sitio\Formato::grifos($c['grifos']).', por '.$c['unidad'] : 'Por '.$c['unidad'] }}</small></span><span class="n">{{ $c['precio'] !== null ? App\Sitio\Formato::precio($c['precio']) : '–' }}</span></a>

@@ -1,0 +1,26 @@
+# Archivos locales y secretos
+**/.env
+**/.env.*
+!**/.env.example
+**/auth.json
+**/*.sqlite
+**/*.sqlite-*
+
+# Datos descargados o generados
+*.xlsx
+*.csv
+/datos/evpc/
+/vista-previa.html
+/servidor*.txt
+
+# Temporales y cachés de Python
+_to_delete/
+__pycache__/
+*.py[cod]
+*.tmp
+
+# Dependencias y archivos de entorno
+**/vendor/
+**/node_modules/
+.DS_Store
+Thumbs.db
