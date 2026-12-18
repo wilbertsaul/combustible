@@ -32,8 +32,10 @@ services:
     importador:
         <<: *portal
         container_name: combustible_importador
-        command: ["php", "artisan", "schedule:work"]
+        # Prioridad baja y como máximo un núcleo: no compite con los otros sitios del servidor.
+        command: ["nice", "-n", "15", "php", "artisan", "schedule:work"]
         mem_limit: 384m
+        cpus: 1.0
         environment: { EVPC_COPIAS: /copias, MYSQL_ROOT_PASSWORD: "" }
         volumes:
             - almacen:/var/www/html/storage

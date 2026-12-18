@@ -22,6 +22,10 @@ class SitioTest extends TestCase
 
     private function cargar(array $cambios = [], int $dias = 0): void
     {
+        // Un archivo de hace $dias solo puede traer precios publicados antes.
+        for ($i = 1; $dias && $i <= 12; $i++) {
+            $cambios[$i] = ($cambios[$i] ?? []) + ['FCHA_REGISTRO' => $this->hace($dias + 1)];
+        }
         app(Importador::class)->importar($this->excel($this->doce($cambios)), CarbonImmutable::now()->subDays($dias)->subMinute());
     }
 

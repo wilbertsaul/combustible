@@ -17,7 +17,7 @@ class ImportadorTest extends TestCase
 
     private function importar(string $ruta, int $horas = 0): object
     {
-        return app(Importador::class)->importar($ruta, CarbonImmutable::now()->subHours(48)->addHours($horas));
+        return app(Importador::class)->importar($ruta, CarbonImmutable::now()->subHours(2)->addHours($horas));
     }
 
     private function fallaSinCambiar(string $ruta): void

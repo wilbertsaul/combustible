@@ -39,7 +39,7 @@ class LectorExcel
         $mapa = null;
         $vistas = 0;
 
-        $lector = new Reader;
+        $lector = new Reader(cachingStrategyFactory: new TextosEnMemoria);
         try {
             $lector->open($ruta);
             foreach ($lector->getSheetIterator() as $hoja) {
